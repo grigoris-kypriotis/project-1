@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Datasets - Precision Analytical System</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#565e74",
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "tertiary": "#000000",
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-container": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#213145",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#818486",
+                        "inverse-primary": "#bec6e0",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#000000",
+                        "on-background": "#0b1c30",
+                        "tertiary-fixed": "#e0e3e5",
+                        "primary-fixed": "#dae2fd",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-container": "#316bf3",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#dbe1ff",
+                        "on-secondary-fixed": "#00174b",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface-container-low": "#eff4ff",
+                        "outline-variant": "#c6c6cd",
+                        "on-primary-container": "#7c839b",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "secondary": "#0051d5",
+                        "background": "#f8f9ff",
+                        "outline": "#76777d",
+                        "surface": "#f8f9ff",
+                        "on-surface-variant": "#45464d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "xl": "64px",
+                        "lg": "40px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "metric-xl": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "metric-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col md:flex-row w-full overflow-y-auto md:overflow-hidden">
+
+<aside class="w-full md:w-[250px] bg-surface border-b md:border-b-0 md:border-r border-outline-variant flex flex-col shrink-0">
+    <div class="h-16 flex items-center px-md border-b border-outline-variant">
+        <span class="font-headline-md text-secondary">PRECISION</span>
+    </div>
+    <nav class="flex-row md:flex-col py-sm md:py-md flex gap-xs overflow-x-auto md:overflow-x-visible">
+        <a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md whitespace-nowrap" href="/">
+            <span class="material-symbols-outlined">dashboard</span> Overview
+        </a>
+        <a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md whitespace-nowrap" href="/analytics">
+            <span class="material-symbols-outlined">analytics</span> Analytics
+        </a>
+        <a class="flex items-center gap-sm px-md py-sm bg-secondary-container/10 text-secondary border-b-2 md:border-b-0 md:border-r-4 border-secondary font-label-md whitespace-nowrap" href="/datasets">
+            <span class="material-symbols-outlined">database</span> Datasets
+        </a>
+    </nav>
+</aside>
+
+<div class="flex-1 flex flex-col min-h-0 w-full overflow-y-auto">
+    <main class="flex-1 p-md flex flex-col gap-md w-full">
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-outline-variant/50">
+            <h1 class="font-headline-lg text-headline-lg text-primary">Dataset History</h1>
+            
+            <form method="POST" action="/upload_dataset" enctype="multipart/form-data" class="w-full md:w-auto">
+                <label class="bg-secondary text-on-secondary rounded-lg px-4 py-2 font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-secondary/90 focus:ring-2 focus:ring-offset-2 focus:ring-secondary transition-all w-full md:w-auto shadow-[0px_4px_6px_-1px_rgba(15,23,42,0.05),0px_2px_4px_-2px_rgba(15,23,42,0.05)] cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]">upload_file</span>
+                    + Upload Dataset
+                    <input type="file" name="dataset_file" class="hidden" onchange="this.form.submit()">
+                </label>
+            </form>
+        </header>
+        
+        <section class="flex justify-between items-center w-full gap-4">
+            <form method="GET" action="/datasets" class="w-full max-w-sm">
+                <div class="relative w-full">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+                    <input name="search" value="{{ search }}" class="w-full h-[40px] pl-10 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" placeholder="Filter datasets by name, status, or date..." type="text">
+                    {% if sort %}
+                        <input type="hidden" name="sort" value="{{ sort }}">
+                    {% endif %}
+                </div>
+            </form>
+            
+            <div class="hidden md:flex gap-2 relative">
+                <button onclick="document.getElementById('sort-dropdown').classList.toggle('hidden')" class="h-[40px] px-3 flex items-center gap-2 border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors font-label-sm text-label-sm">
+                    <span class="material-symbols-outlined text-[18px]">sort</span>
+                    Sort
+                </button>
+                
+                <div id="sort-dropdown" class="hidden absolute right-0 top-[44px] bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg z-30 min-w-[220px] p-2 border border-outline-variant/60">
+                    <a href="/datasets?sort=size_asc&search={{ search }}" class="block px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low rounded transition-colors whitespace-nowrap">
+                        File size: Ascending
+                    </a>
+                    <a href="/datasets?sort=size_desc&search={{ search }}" class="block px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low rounded transition-colors whitespace-nowrap">
+                        File size: Descending
+                    </a>
+                    <div class="border-t border-outline-variant/30 my-1"></div>
+                    <a href="/datasets?sort=date_asc&search={{ search }}" class="block px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low rounded transition-colors whitespace-nowrap">
+                        Date uploaded: Ascending
+                    </a>
+                    <a href="/datasets?sort=date_desc&search={{ search }}" class="block px-4 py-2 text-body-sm text-on-surface hover:bg-surface-container-low rounded transition-colors whitespace-nowrap">
+                        Date uploaded: Descending
+                    </a>
+                    {% if sort %}
+                    <a href="/datasets?search={{ search }}" class="block px-4 py-2 text-body-sm text-error hover:bg-error-container/20 rounded transition-colors whitespace-nowrap border-t border-outline-variant/30 mt-1">
+                        Clear Sorting
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-[0px_4px_6px_-1px_rgba(15,23,42,0.05),0px_2px_4px_-2px_rgba(15,23,42,0.05)] overflow-x-auto w-full">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-bright border-b border-outline-variant">
+                    <tr>
+                        <th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-medium whitespace-nowrap">Dataset Name</th>
+                        <th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-medium whitespace-nowrap">Date Uploaded</th>
+                        <th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-medium whitespace-nowrap">File Size</th>
+                        <th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-medium whitespace-nowrap">Status</th>
+                        <th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-medium whitespace-nowrap text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="font-body-sm text-body-sm text-on-surface">
+                    {% if datasets %}
+                        {% for dataset in datasets %}
+                        <tr class="h-[48px] border-b border-outline-variant hover:bg-surface/50 transition-colors">
+                            <td class="py-2 px-4 font-medium flex items-center gap-2 whitespace-nowrap">
+                                <span class="material-symbols-outlined text-secondary text-[18px]">{{ dataset.icon }}</span>
+                                {{ dataset.name }}
+                            </td>
+                            <td class="py-2 px-4 text-on-surface-variant whitespace-nowrap">{{ dataset.date }}</td>
+                            <td class="py-2 px-4 text-on-surface-variant whitespace-nowrap">{{ dataset.size }}</td>
+                            <td class="py-2 px-4 whitespace-nowrap">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full {% if dataset.status == 'Processed' %}bg-surface-container-high text-secondary border border-secondary-fixed{% else %}bg-surface-variant text-on-surface-variant border border-outline-variant{% endif %} font-label-sm text-[11px]">
+                                    {{ dataset.status }}
+                                </span>
+                            </td>
+                            <td class="py-2 px-4 text-right whitespace-nowrap">
+                                <div class="flex items-center justify-end gap-3 text-on-surface-variant">
+                                    <a href="/download_dataset/{{ dataset.name }}" class="hover:text-secondary transition-colors flex items-center" title="Download">
+                                        <span class="material-symbols-outlined text-[18px]">download</span>
+                                    </a>
+                                    <a href="/delete_dataset/{{ dataset.name }}" onclick="return confirm('Are you sure you want to delete this dataset?');" class="hover:text-error transition-colors flex items-center" title="Delete">
+                                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr class="h-[100px]">
+                            <td colspan="5" class="text-center text-on-surface-variant opacity-60 font-body-md py-8">
+                                No datasets available. Upload a file to begin.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+</body></html>

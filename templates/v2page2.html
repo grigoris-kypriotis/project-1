@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Analytix Pro - Data Analysis View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex antialiased">
+<aside class="bg-surface docked left-0 h-full w-[280px] border-r border-outline-variant flat no shadows fixed top-0 flex-col p-md z-20 md:flex hidden overflow-y-auto">
+<button class="bg-primary-container text-on-primary-container w-full py-2 rounded-lg font-label-md text-label-md mb-md hover:brightness-90 transition-all flex items-center justify-center gap-2 focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined text-sm">add</span> New Analysis
+</button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-sm px-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-200 ease-in-out" href="/">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+</a>
+
+<a class="flex items-center gap-sm px-sm py-2 bg-surface-container-high text-primary font-semibold rounded-lg font-label-md text-label-md transition-all duration-200 ease-in-out {% if not session.get('chat_history') %}opacity-50 pointer-events-none{% endif %}" href="{% if session.get('chat_history') %}/analytics{% else %}#{% endif %}">
+<span class="material-symbols-outlined">analytics</span> Analytics
+</a>
+
+<div class="ml-6 space-y-1 mt-1">
+</div>
+<a class="flex items-center gap-sm px-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-200 ease-in-out mt-1" href="/datasets">
+<span class="material-symbols-outlined">database</span> Datasets
+</a>
+</nav>
+</aside>
+
+<div class="flex-1 flex flex-col md:ml-[280px] min-w-0 min-h-screen">
+<main class="flex-1 p-margin flex flex-col">
+<div class="flex flex-col gap-margin h-full flex-1 min-h-0">
+<div class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05),0_2px_4px_-2px_rgba(15,23,42,0.05)] flex-grow min-h-[300px]">
+<div class="border-b border-outline-variant pb-sm mb-sm flex justify-between items-center">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile font-semibold text-on-surface">Title: Awaiting Analysis</h2>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+<div class="flex-1 relative w-full flex items-end pl-8 pb-8 pt-4 flex-grow p-0 h-full">
+<div class="absolute bottom-6 left-12 right-6 top-6 border-l-2 border-b-2 border-outline-variant flex items-end">
+<span class="absolute -left-6 bottom-0 font-label-md text-label-md text-outline translate-y-1/2 pr-2">0</span>
+<span class="absolute -left-8 top-0 font-label-md text-label-md text-outline -translate-y-1/2 pr-2">100</span>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-md text-label-md text-outline pt-1">Time</span>
+<svg class="w-full h-full text-secondary" preserveAspectRatio="none" viewBox="0 0 100 100">
+</svg>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-margin mt-auto shrink-0">
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05),0_2px_4px_-2px_rgba(15,23,42,0.05)] relative overflow-hidden h-[400px]">
+<div class="flex-1 p-md overflow-y-auto space-y-4 bg-surface-container-low/30 pb-20">
+
+{% if chat_history %}
+    {% for msg in chat_history %}
+        {% if msg.role == 'user' %}
+        <div class="flex gap-sm">
+            <div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center">U</div>
+            <div class="bg-surface border border-outline-variant rounded-lg rounded-tl-none p-3 max-w-[80%]">
+            <p class="font-body-sm text-body-sm text-on-surface">{{ msg.content }}</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="flex gap-sm flex-row-reverse">
+            <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-sm">smart_toy</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded-lg rounded-tr-none p-3 max-w-[80%]">
+            <p class="font-body-sm text-body-sm text-on-surface">{{ msg.content }}</p>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+</div>
+<div class="absolute bottom-0 left-0 w-full p-4 backdrop-blur-md bg-surface-container-lowest/80 border-t border-outline-variant flex justify-center">
+<form action="/chat_reply" method="POST" class="w-full max-w-2xl bg-surface-container-lowest border-2 border-outline-variant rounded-xl h-[48px] flex items-center px-4 focus-within:border-primary focus-within:shadow-[0_0_8px_rgba(184,195,255,0.3)] transition-all">
+<input name="user_message" class="flex-1 bg-transparent border-none focus:ring-0 text-body-sm placeholder-[#8e90a2] px-4 outline-none text-on-surface" placeholder="Type a message..." type="text" required>
+<button type="submit" class="ml-2 bg-primary-container text-on-primary-container p-1.5 rounded-lg hover:brightness-90 transition-colors">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</form>
+</div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col shadow-[0_4px_6px_-1px_rgba(15,23,42,0.05),0_2px_4px_-2px_rgba(15,23,42,0.05)] h-[400px] overflow-y-auto">
+<div class="border-b border-outline-variant pb-sm mb-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile font-semibold text-on-surface">Data & Chart Analysis</h2>
+</div>
+<div class="space-y-4 font-body-sm text-body-sm text-on-surface-variant flex-1">
+<p id="analysis_container">Analysis will appear here after data processing.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>
