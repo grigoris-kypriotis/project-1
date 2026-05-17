@@ -1,6 +1,6 @@
 import os
 from datetime import datetime
-from flask import Blueprint, render_template, request, redirect, url_for, send_from_directory, current_app
+from flask import Blueprint, render_template, request, redirect, url_for, send_from_directory, current_app, session
 
 datasets_bp = Blueprint('datasets_bp', __name__)
 
@@ -13,6 +13,17 @@ def get_file_size_formatted(file_path):
     elif size_bytes >= 1024:
         return f"{size_bytes / 1024:.1f} KB", size_bytes
     return f"{size_bytes} Bytes", size_bytes
+
+
+# --- Νέο Route για την επιλογή Dataset στο UI ---
+@datasets_bp.route('/select_dataset/<path:filename>')
+def select_dataset(filename):
+    """Αποθηκεύει το όνομα του επιλεγμένου dataset στο Flask session"""
+    session['selected_dataset'] = filename
+    session.modified = True
+    # Επιστροφή στην αρχική σελίδα (Overview) για να φανεί η επιλογή
+    return redirect(url_for('overview_bp.overview'))
+
 
 @datasets_bp.route('/datasets')
 def datasets():
@@ -86,7 +97,13 @@ def download_dataset(filename):
 def delete_dataset(filename):
     upload_folder = current_app.config['UPLOAD_FOLDER']
     file_path = os.path.join(upload_folder, filename)
+    
     if os.path.exists(file_path):
         os.remove(file_path)
-    # Η χρήση του url_for πλέον απαιτεί το όνομα του blueprint
+        
+    # Αν το dataset που μόλις διεγράφη ήταν το επιλεγμένο, καθάρισέ το από το session
+    if session.get('selected_dataset') == filename:
+        session.pop('selected_dataset', None)
+        session.modified = True
+        
     return redirect(url_for('datasets_bp.datasets'))

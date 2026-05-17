@@ -64,31 +64,6 @@
                       "lg": "0.5rem",
                       "xl": "0.75rem",
                       "full": "9999px"
-              },
-              "spacing": {
-                      "sm": "12px",
-                      "base": "8px",
-                      "xs": "4px",
-                      "md": "24px",
-                      "lg": "40px",
-                      "xl": "64px",
-                      "margin": "24px",
-                      "gutter": "16px"
-              },
-              "fontFamily": {
-                      "label-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "display-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "headline-lg": ["Inter"], "headline-md": ["Inter"], "metric-xl": ["Inter"], "body-lg": ["Inter"]
-              },
-              "fontSize": {
-                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
-                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
-                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
-                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
-                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                      "metric-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
-                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
               }
             },
           },
@@ -96,122 +71,126 @@
     </script>
 <style>
         .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
         .ambient-shadow { box-shadow: 0px 4px 6px -1px rgba(15, 23, 42, 0.05), 0px 2px 4px -2px rgba(15, 23, 42, 0.05); }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    </style>
+</style>
 </head>
-<body class="bg-surface text-on-surface font-body-md antialiased h-[100dvh] flex flex-col md:flex-row w-full overflow-hidden">
+<body class="bg-surface text-on-surface font-sans antialiased h-[100dvh] flex flex-col md:flex-row w-full overflow-hidden">
 <aside class="w-full md:w-[250px] bg-surface border-b md:border-b-0 md:border-r border-outline-variant flex flex-col shrink-0">
-<div class="h-16 flex items-center px-md border-b border-outline-variant shrink-0">
-<span class="font-headline-md text-secondary">PRECISION</span>
+<div class="h-16 flex items-center px-6 border-b border-outline-variant shrink-0">
+<span class="text-2xl font-semibold text-secondary">PRECISION</span>
 </div>
-<nav class="flex-row md:flex-col py-sm md:py-md flex gap-xs overflow-x-auto md:overflow-x-visible">
-<a class="flex items-center gap-sm px-md py-sm bg-secondary-container/10 text-secondary border-b-2 md:border-b-0 md:border-r-4 border-secondary font-label-md whitespace-nowrap" href="/">
+<nav class="flex-row md:flex-col py-4 md:py-6 flex gap-2 overflow-x-auto md:overflow-x-visible">
+<a class="flex items-center gap-3 px-6 py-3 bg-secondary-container/10 text-secondary border-b-2 md:border-b-0 md:border-r-4 border-secondary font-medium whitespace-nowrap" href="/">
 <span class="material-symbols-outlined">dashboard</span> Overview
-    </a>
-<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md whitespace-nowrap" href="/analytics">
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-medium whitespace-nowrap" href="/analytics">
 <span class="material-symbols-outlined">analytics</span> Analytics
-    </a>
-<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md whitespace-nowrap" href="/datasets">
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-on-surface-variant hover:bg-surface-container-low transition-colors font-medium whitespace-nowrap" href="/datasets">
 <span class="material-symbols-outlined">database</span> Datasets
-    </a>
+</a>
 </nav></aside>
+
 <div class="flex-1 flex flex-col min-h-0 w-full overflow-hidden">
-<main class="flex-1 p-md md:p-xl bg-background flex flex-col gap-lg overflow-y-auto">
-<div class="max-w-[1400px] w-full mx-auto flex flex-col gap-lg">
-<div class="grid grid-cols-1 lg:grid-cols-4 gap-md">
-<div class="lg:col-span-1 flex flex-col gap-sm min-w-[250px]">
-    <div class="bg-surface-container-lowest border border-outline-variant rounded-[1rem] ambient-shadow p-lg">
-        <h2 class="font-label-md text-label-md text-on-surface-variant mb-xs">Revenue Pipeline</h2>
-        <div class="flex items-baseline gap-sm">
-            <span class="font-metric-xl text-metric-xl text-on-surface">{{ data.revenue }}</span>
-            <span class="font-label-sm text-label-sm text-secondary bg-surface-container-low px-2 py-1 rounded-full flex items-center gap-1">
-                {{ data.revenue_trend }}
-            </span>
+<main class="flex-1 p-6 md:p-10 bg-background flex flex-col gap-10 overflow-y-auto">
+<div class="max-w-[1400px] w-full mx-auto flex flex-col gap-10">
+
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <div class="lg:col-span-1 flex flex-col gap-4 min-w-[250px]">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-[1rem] ambient-shadow p-8">
+            <h2 class="font-semibold text-on-surface-variant mb-2">Revenue Pipeline</h2>
+            <div class="flex items-baseline gap-3">
+                <span class="text-4xl font-bold text-on-surface">{{ data.revenue }}</span>
+                <span class="text-xs text-secondary bg-surface-container-low px-2 py-1 rounded-full flex items-center gap-1">{{ data.revenue_trend }}</span>
+            </div>
         </div>
-    </div>
-    <div class="bg-surface-container-lowest border border-outline-variant rounded-[1rem] ambient-shadow flex flex-col p-lg h-48">
-        <div class="flex-1 flex flex-col justify-end gap-2 relative pr-8 overflow-y-auto">
-            <div class="absolute right-0 top-0 bottom-0 flex flex-col justify-between text-[10px] text-on-surface-variant font-label-sm py-1">
-                <span>1.0</span><span>0.9</span><span>0.6</span><span>0.5</span><span>0.4</span><span>0.3</span><span>0.1</span>
-            </div>
-            </div>
-    </div>
-</div>
-
-<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-[1rem] ambient-shadow flex flex-col p-lg min-h-[250px]">
-<div class="border-b border-outline-variant pb-sm mb-md shrink-0">
-<h2 class="font-label-md text-label-md text-on-surface-variant">Correlation Matrix</h2>
-</div>
-<div class="flex-1 relative flex items-center justify-center min-h-[180px] p-6">
-    <div class="absolute inset-0 flex items-end justify-start pl-8 pb-8">
-        <div class="w-full border-b border-dashed border-outline-variant"></div>
-        <div class="absolute h-full border-l border-dashed border-outline-variant"></div>
-        <span class="absolute bottom-2 left-2 text-[10px] text-on-surface-variant">0</span>
-    </div>
-    <svg class="w-full h-full absolute inset-0 ml-8 mb-8" preserveAspectRatio="none" viewBox="0 0 100 100">
-        </svg>
-</div>
-</div>
-
-<div class="lg:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-[1rem] ambient-shadow flex flex-col items-center justify-between min-w-[250px] p-lg min-h-[250px]">
-<div class="w-full border-b border-outline-variant pb-sm mb-md text-center shrink-0">
-<h2 class="font-label-md text-label-md text-on-surface-variant">Customer Satisfaction</h2>
-</div>
-<div class="relative w-48 h-24 overflow-hidden mb-4 mt-auto">
-<div class="absolute top-0 left-0 w-48 h-48 rounded-full border-[24px] border-surface-container" style="clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);"></div>
-<div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
-<span class="font-metric-xl text-metric-xl text-on-surface leading-none">{{ data.satisfaction }}</span>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-auto text-center w-full bg-surface-container-low py-2 rounded-lg shrink-0">{{ data.satisfaction_trend }}</p>
-</div>
-</div>
-
-<div class="bg-surface-container-lowest border border-outline-variant rounded-[1rem] p-md ambient-shadow flex flex-col relative min-h-[350px]">
-<div class="border-b border-outline-variant pb-sm mb-sm shrink-0">
-<h2 class="font-label-md text-label-md text-on-surface-variant">Analysis Workspace</h2>
-</div>
-
-<div class="flex-1 overflow-y-auto mb-4 bg-surface-container-low rounded-lg border border-outline-variant/50 p-4">
-    {% if has_dataset %}
-        <h3 class="font-label-md text-on-surface mb-4">Select a Dataset to Begin</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {% for dataset in datasets %}
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex items-center justify-between hover:border-secondary cursor-pointer transition-colors">
-                <div class="flex flex-col overflow-hidden">
-                    <span class="font-label-md text-on-surface truncate">{{ dataset.name }}</span>
-                    <span class="font-body-sm text-on-surface-variant">{{ dataset.date }} • {{ dataset.size }}</span>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-[1rem] ambient-shadow flex flex-col p-8 h-48">
+            <div class="flex-1 flex flex-col justify-end gap-2 relative pr-8">
                 </div>
-                <span class="material-symbols-outlined text-secondary ml-2 shrink-0">arrow_forward_ios</span>
+        </div>
+    </div>
+
+    <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-[1rem] ambient-shadow flex flex-col p-8 min-h-[250px]">
+        <div class="border-b border-outline-variant pb-3 mb-6 shrink-0">
+            <h2 class="font-semibold text-on-surface-variant">Correlation Matrix</h2>
+        </div>
+        <div class="flex-1 relative flex items-center justify-center min-h-[180px] p-6">
+            <div class="absolute inset-0 flex items-end justify-start pl-8 pb-8">
+                <div class="w-full border-b border-dashed border-outline-variant"></div>
+                <div class="absolute h-full border-l border-dashed border-outline-variant"></div>
             </div>
-            {% endfor %}
         </div>
-    {% else %}
-        <div class="flex flex-col items-center justify-center h-full min-h-[150px] text-center text-on-surface-variant opacity-60">
-            <span class="material-symbols-outlined text-4xl mb-2 block">database_off</span>
-            <p class="font-body-md text-body-md">No datasets found. Please upload a dataset to begin analysis.</p>
+    </div>
+
+    <div class="lg:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-[1rem] ambient-shadow flex flex-col items-center justify-between min-w-[250px] p-8 min-h-[250px]">
+        <div class="w-full border-b border-outline-variant pb-3 mb-6 text-center shrink-0">
+            <h2 class="font-semibold text-on-surface-variant">Customer Satisfaction</h2>
         </div>
-    {% endif %}
+        <div class="relative w-48 h-24 overflow-hidden mb-4 mt-auto">
+            <div class="absolute top-0 left-0 w-48 h-48 rounded-full border-[24px] border-surface-container" style="clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);"></div>
+            <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+                <span class="text-4xl font-bold text-on-surface leading-none">{{ data.satisfaction }}</span>
+            </div>
+        </div>
+        <p class="text-sm text-on-surface-variant mt-auto text-center w-full bg-surface-container-low py-2 rounded-lg shrink-0">{{ data.satisfaction_trend }}</p>
+    </div>
 </div>
 
-<div class="flex items-center bg-surface-container-lowest border-2 border-outline-variant rounded-full h-[56px] px-sm shadow-sm transition-all focus-within:border-secondary backdrop-blur-md shrink-0">
-    <span class="material-symbols-outlined text-on-surface-variant ml-sm mr-xs">auto_awesome</span>
-    
-    <input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder:text-outline-variant h-full outline-none {% if not has_dataset %}cursor-not-allowed opacity-50{% endif %}" 
-           placeholder="{% if has_dataset %}Ask the analysis assistant...{% else %}Upload a dataset to enable chat...{% endif %}" 
-           type="text"
-           {% if not has_dataset %}disabled{% endif %}>
-           
-    <button class="w-10 h-10 rounded-full {% if has_dataset %}bg-secondary hover:bg-secondary-container{% else %}bg-outline-variant cursor-not-allowed{% endif %} flex items-center justify-center text-on-secondary transition-colors shrink-0"
-            {% if not has_dataset %}disabled{% endif %}>
-        <span class="material-symbols-outlined text-sm">send</span>
-    </button>
-</div></div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-[1rem] p-6 ambient-shadow flex flex-col relative min-h-[350px]">
+    <div class="border-b border-outline-variant pb-3 mb-4 shrink-0">
+        <h2 class="font-semibold text-on-surface-variant">Analysis Workspace</h2>
+    </div>
+
+    <div class="flex-1 overflow-y-auto mb-6 bg-surface-container-low rounded-lg border border-outline-variant/50 p-6">
+        {% if has_dataset %}
+            <h3 class="font-semibold text-on-surface mb-4">Select a Dataset to Begin Analysis</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for dataset in datasets %}
+                <a href="/select_dataset/{{ dataset.name }}" 
+                   class="bg-surface-container-lowest border {% if session.get('selected_dataset') == dataset.name %}border-secondary ring-2 ring-secondary/20{% else %}border-outline-variant hover:border-secondary{% endif %} rounded-lg p-4 flex items-center justify-between cursor-pointer transition-all block">
+                    
+                    <div class="flex flex-col overflow-hidden">
+                        <span class="font-medium text-on-surface truncate">{{ dataset.name }}</span>
+                        <span class="text-xs text-on-surface-variant mt-1">{{ dataset.date }} • {{ dataset.size }}</span>
+                    </div>
+                    
+                    {% if session.get('selected_dataset') == dataset.name %}
+                        <span class="material-symbols-outlined text-secondary ml-2 shrink-0">check_circle</span>
+                    {% else %}
+                        <span class="material-symbols-outlined text-secondary ml-2 shrink-0 opacity-40">radio_button_unchecked</span>
+                    {% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="flex flex-col items-center justify-center h-full min-h-[150px] text-center text-on-surface-variant opacity-60">
+                <span class="material-symbols-outlined text-4xl mb-2 block">database_off</span>
+                <p>No datasets found. Please upload a dataset from the Datasets tab.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <form action="/chat_reply" method="POST" class="flex items-center bg-surface-container-lowest border-2 border-outline-variant rounded-full h-[56px] px-4 shadow-sm transition-all focus-within:border-secondary backdrop-blur-md shrink-0">
+        <span class="material-symbols-outlined text-on-surface-variant ml-2 mr-2">auto_awesome</span>
+        
+        <input name="user_message" 
+               class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline-variant h-full outline-none {% if not session.get('selected_dataset') %}cursor-not-allowed opacity-50{% endif %}" 
+               placeholder="{% if session.get('selected_dataset') %}Ask a question about {{ session.get('selected_dataset') }}...{% else %}Select a dataset above to enable chat...{% endif %}" 
+               type="text"
+               {% if not session.get('selected_dataset') %}disabled{% endif %} 
+               required>
+               
+        <button type="submit" 
+                class="w-10 h-10 rounded-full {% if session.get('selected_dataset') %}bg-secondary hover:bg-secondary-container text-white{% else %}bg-outline-variant cursor-not-allowed text-white{% endif %} flex items-center justify-center transition-colors shrink-0"
+                {% if not session.get('selected_dataset') %}disabled{% endif %}>
+            <span class="material-symbols-outlined text-sm">send</span>
+        </button>
+    </form>
+</div>
 
 </div>
 </main>
